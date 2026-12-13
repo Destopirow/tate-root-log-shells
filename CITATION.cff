@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If citing this result, cite the versioned research preprint."
+title: "Tate-root stabilizers and simultaneous boundary attainment in a local log-shell"
+authors:
+  - family-names: Destopirow
+version: "0.1"
+date-released: "2026-12-13"
+url: "https://github.com/Destopirow/tate-root-log-shells"
+repository-code: "https://github.com/Destopirow/tate-root-log-shells"
+abstract: "An explicit local Galois automorphism fixes a prescribed Tate-root subfield and preselected theta values, while a single root of unity suffices for simultaneous boundary attainment. This is not a proof or disproof of IUT."
+keywords:
+  - local fields
+  - Tate curves
+  - absolute Galois groups
+  - log-shell
+  - symplectic transvections
+  - inter-universal Teichmüller theory
+preferred-citation:
+  type: unpublished
+  title: "Tate-root stabilizers and simultaneous boundary attainment in a local log-shell"
+  authors:
+    - family-names: Destopirow
+  year: 2026
+  date-published: "2026-12-13"
+  version: "0.1"
+  url: "https://github.com/Destopirow/tate-root-log-shells"
+  notes: "Research preprint. Destopirow coordinated the research and release. Prepared with GPT-6.3 Astra and ChatGPT; not peer reviewed."

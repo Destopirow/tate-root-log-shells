@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\val}{\operatorname{ord}_p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\title{Tate-root stabilizers and simultaneous boundary attainment in a local log-shell}
+\author{Destopirow (research coordination and release)}
+\date{13 December 2026 \quad$\cdot$\quad Research preprint, version 0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit tame local example in which one continuous absolute
+Galois automorphism fixes a specified Tate-root field pointwise in both
+its additive and multiplicative realizations and fixes one prescribed
+root-of-unity twist of each of 251 labelled values. Nevertheless, with a
+single auxiliary unit, its additive realization moves the corresponding
+251 products, and the unit itself, to their lowest levels permitted by
+the unchanged log-shell. At least 218 auxiliary units can be chosen
+from the group of 503rd roots of unity, with the automorphism allowed
+to depend on the chosen unit. The construction uses the
+Jannsen--Wingberg presentation, Kondo's boundary-preserving actions,
+and a finite-field incidence calculation among the conjugate
+Tate-root fields. This is a local statement; it does not settle the
+geometric or global comparisons in inter-universal Teichm\"uller theory.
+\end{abstract}
+
+\section{Statement and relation to previous work}
+
+Let
+\[
+ p=169889,\qquad \ell=503,\qquad e=5\ell=2515,
+ \qquad U=\Qp(\mu_{15\ell}).
+\]
+The primes \(p,\ell\) are prime by trial division. The order of \(p\)
+modulo \(\ell\) is 251 and its order modulo 15 is 2, so \(U/\Qp\)
+is unramified of degree \(f=502\). Adjoin a root \(\varpi\) of
+\(X^e-p\) to \(U\), and set \(L=U(\varpi)\). Since \(U\)
+contains \(\mu_e\), \(L/\Qp\) is Galois with ramification index \(e\)
+and \(D=[L:\Qp]=ef=1262530\). Denote the valuation of \(L\) by
+\(\val\), normalized by \(\val(p)=1\). Set
+\[
+ I=p^{-1}\log(\OO_L^\times)=p^{-1}\mm_L.
+\]
+The equality follows since \(p>e+1\): the \(p\)-adic exponential
+and logarithm are inverse between \(\mm_L\) and \(1+\mm_L\).
+In particular, \(I\) has smallest valuation \(-1+1/e\).
+
+A continuous automorphism of \(G_L\) induces an action on the abelianization. By local reciprocity and the reconstructed unit and valuation subgroups, this gives a multiplicative action \(M\) on \(L^\times\). Its restriction to principal units, transported by \(p^{-1}\log\) and extended \(\Qp\)-linearly, defines an additive action \(F\) on \(L\), with \(F(I)=I\). The automorphisms used below are the identity on the maximal tame quotient; in particular they preserve the copy of \(L^\times\) in its profinite completion, because they fix the valuation in the unramified quotient. We distinguish \(M(x)\), \(F(x)\), and the operator \(z\mapsto xz\).
+
+\begin{theorem}\label{theorem}
+Fix a primitive \(\ell\)-th root of unity \(\zeta\in U\) and any
+\(r\in L\) with \(r^{2\ell}=p^{42}\). Thus
+\(\val(r)=21/\ell\) and \(r^\ell=\pm p^{21}\). For each
+\(1\le j\le251\) independently choose \(\epsilon_j\in\{\pm1\}\)
+and \(a_j\in\mathbb Z/\ell\), and put
+\[
+ x_j=\epsilon_j\zeta^{a_j}r^{j^2},\quad x_0=1,\qquad
+ c_j=\left\lceil\val(x_j)\right\rceil.
+\]
+For at least 218 choices of \(b\in\mathbb Z/\ell\), with \(a=\zeta^b\),
+there exists a single \(g\in\Aut_{\rm cts}(G_L)\), trivial on the
+maximal tame quotient, whose induced actions on the additive and multiplicative groups satisfy
+\[
+ F|_{\Qp(r)}=\mathrm{id},\quad M|_{\Qp(r)^\times}=\mathrm{id},
+ \qquad F(x_j)=M(x_j)=x_j\quad(0\le j\le251),
+\]
+and
+\[
+             \val(F(x_j a))=c_j-1+1/e\quad(0\le j\le251).
+ \tag{1}\label{eq:boundary}
+\]
+The value in \eqref{eq:boundary} is the smallest possible for
+\(F(x_j a)\) over additive \(\Qp\)-linear automorphisms preserving \(I\)
+and choices of a unit \(a\).
+\end{theorem}
+
+Indeed, \(x_j\OO_L\subset p^{c_j}I\) because the valuation group
+is \(\frac1e\mathbb Z\), and \(p^{c_j}I\) is preserved by \(F\).
+The minimal possible valuation follows from this containment.
+For the \(j+1\)-fold tensor with \(x_j\) in the final slot, the same
+choice attains, in every field component, the valuation
+\[
+ c_j-(j+1)(1-1/e)
+\]
+on \(F^{\otimes(j+1)}(a^{\otimes j}\otimes x_j a)\). All field
+components use the same display because the other factors appear
+through field embeddings, which preserve valuation. In particular,
+on this example fixing the prescribed multiplier as a point does not
+force commuting with multiplication by it.
+
+\paragraph{Prior work and scope.}
+Jannsen--Wingberg give the presentation of \(G_L\) \cite{jw}.
+Hoshi--Nishio study nongeometric automorphisms and the induced
+additive and multiplicative actions \cite{hn}; Kondo uses
+boundary-word-preserving actions to obtain large symplectic images
+\cite{kondo}. Valentim's public working notes already use this machinery
+in residue characteristic 43 to fix
+the multiplicative Tate pilot and simultaneously attain outer
+layers for the multiplied log-shells \cite{valentim}. Thus neither
+the symplectic mechanism, pilot fixation alone, nor simultaneous
+label-wise hull enlargement is claimed here as new. The specific
+strengthening is simultaneous \emph{pointwise additive and
+multiplicative fixation of the entire chosen radical subfield},
+joint fixation of independently prescribed twisted values as
+additive points, and a \emph{single root of unity} serving as the
+test unit for every active and inactive slot. We have not located
+this strengthened statement in the indicated work. No general
+priority claim, formal verification of the Galois realization, or
+claim that the IUT comparison admits this automorphism is made.
+
+\section{Realizable integral transvections}
+
+Here is the part of the presentation argument we need. In the
+even-degree case the Jannsen--Wingberg presentation has generators
+\(\sigma,\tau,x'_0,\ldots,x'_D\). The \(x'_i\) normally generate
+wild inertia. The generators \(x'_3,\ldots,x'_D\) occur in the wild
+relation through the ordered boundary product
+\([x'_3,x'_4]\cdots[x'_{D-1},x'_D]\). A boundary-word-preserving
+substitution in these generators, fixing the others, and its inverse
+therefore extend to continuous automorphisms of the presented group
+which induce the identity on the tame quotient. This is the
+even-degree construction in Kondo, preceding Remark 2.16 and
+Theorem 2.17 \cite{kondo}. The integral symplectic action on the
+abelianization of these paired generators is the usual one.
+
+Under reciprocity, the images of \(x'_1,\ldots,x'_D\) give a
+\(\Zp\)-basis of \(I\) after applying \(p^{-1}\log\).
+For integral, as opposed to rational, independence one can map
+any single \(x'_i\), \(1\le i\le D\), to \(1\in\Fp\) and all
+other presentation generators to zero. These are continuous
+characters: the commutators vanish and the power of \(x'_1\)
+in the wild relation is divisible by \(p\). They distinguish
+the basis candidates modulo \(p\)th powers in the principal units;
+those units are torsion-free here and their logarithms have rank
+\(D\). See also the integral basis check in \cite{valentim}.
+Let \(H\) be the integral span of \(x'_3,\ldots,x'_D\) in \(I\),
+let \(\pi_H:I\to H\) be the projection, and write
+\(\langle-,-\rangle\) for the standard unimodular alternating
+form in the paired basis of \(H\). For each \(w\in H\) we can
+realize the additive endomorphism
+\[
+              y\longmapsto y+\langle \pi_H y,w\rangle w
+              \tag{2}\label{eq:trans}
+\]
+by an automorphism as above. For integral coordinates this follows
+from the boundary-preserving action and its integral symplectic
+image. For general \(w\in H\) over \(\Zp\), take the limit of
+such integral coordinates: the absolute Galois group is finitely
+generated profinite, its automorphism group is compact, and the
+induced additive action is continuous (Kondo, Lemma 2.13). The
+conditions of fixing the other generators and the tame quotient
+are closed. Thus we require a lift of each desired transvection,
+not a group-theoretic section of a symplectic quotient.
+
+Let \(c\in H\) be the contribution of the ordinary pairs in one
+decomposition of the reciprocity image of \(p\) in the abelianization
+of the presentation. Such a decomposition exists: the product of
+the closed cyclic subgroups of the images of the generators is
+compact and dense. The other generators are fixed in the lifts.
+Consequently \(\langle c,w\rangle=0\) guarantees \(M(p)=p\).
+This is a condition on a multiplicative point, separate from
+\(F(1)=1\).
+
+\section{The graded incidence calculation}
+
+Set \(V=I/pI\) and \(B=\mm_L I/pI\). Multiplication by \(p\)
+identifies \(V\) with \(\mm_L/\mm_L^{e+1}\);
+\(B\) is the subspace whose first graded component is zero.
+Its codimension over \(\Fp\) is \(f=502\).
+We use bars for reduction modulo \(p\) on \(I,H\), and the
+corresponding injective reductions of saturated sublattices.
+
+\begin{lemma}\label{lemma:short}
+Any at most four distinct powers of \(\bar\zeta\) are
+linearly independent over \(\Fp\).
+\end{lemma}
+\begin{proof}
+The degree of \(\bar\zeta\) over \(\Fp\) is 251. The Frobenius
+exponents are exactly the nonzero squares modulo 503, and \(-1\)
+is not a square. Suppose there is a relation. Translate its
+exponents so that one is zero, and pad the list of other exponents
+with zeros to obtain a triple. Multiply that triple by
+\(0,1,\ldots,125\) modulo 503, and partition each coordinate
+interval \(0,\ldots,502\) into five blocks of size at most 101.
+Two of the 126 triples lie in the same one of the 125 boxes.
+The difference of their multipliers is nonzero modulo 503 and
+puts all three exponents within \([-100,100]\) modulo 503.
+Choose its sign to make it a square. This applies a Frobenius
+power to the alleged relation. Translating the new exponents
+gives a nonzero polynomial of degree at most 200 vanishing
+at \(\bar\zeta\), a contradiction.
+\end{proof}
+
+For \(i\in\mathbb Z/503\) put
+\[
+ r_i=\zeta^i r,\quad K_i=\Qp(r_i),\quad
+ x_{i,j}=\epsilon_j\zeta^{a_j}r_i^{j^2},\quad x_{i,0}=1.
+\]
+All \(K_i\) are totally ramified of degree 503, since \(r_i^{503}\)
+lies in \(\Qp^\times\) and \(\val(r_i)=21/503\). Define saturated
+lattices and subspaces
+\[
+ C_i=I\cap\left(K_i+\sum_{j>0}\Qp x_{i,j}\right),\qquad
+ S_i=H\cap\operatorname{span}_{\Qp}(\pi_H C_i,c),\qquad
+ D_i=\bar S_i^\perp\subset \bar H .
+\]
+Every element of \(D_i\) lifts to an element of \(H\) exactly
+orthogonal to \(S_i\): \(S_i\) is a direct summand over \(\Zp\),
+so any required linear functional on it extends to \(H\), and
+the pairing on \(H\) is unimodular. A resulting transvection
+fixes \(K_i\) and all \(x_{i,j}\) additively and fixes \(p\)
+multiplicatively.
+
+Consider the \(503\) possible layers of the normalized elements
+\(p^{-\lceil 21k/503\rceil}r_i^k\), \(0\le k<503\).
+In the filtration of \(V\) their first nonzero layers are
+\(5,10,\ldots,2515\), each once. The extra vector for label
+\(j\) lies at the layer with \(k\equiv j^2\bmod503\) (and
+its normalized leading coefficient lies in \(U\)). As \(j\)
+ranges from 1 to 251 these \(k\)'s are distinct. In the coordinates
+using \(i=0\) to align the powers, each layer of \(\bar C_i\)
+is spanned by the residue of \(\zeta^{ik}\) and, at the layer
+for \(j\), the residue of \(\zeta^{ik+a_j}\). Repeated terms
+are counted once. Lemma \ref{lemma:short} prevents cancellation
+within a list of distinct coefficients in a layer. Moreover,
+at fixed \(k\) the normalized vectors differ only by a power
+of \(\zeta\) and a rational unit, using \(r_i^{503}\in\Qp^\times\).
+These ordered generators therefore give the saturation
+\(C_i\), not merely a sublattice thereof.
+
+Let \(t\le251\) be the number of labels with \(a_j\ne0\), and
+\(n=503+t=\dim\bar C_i\). For \(i\ne i'\) the constant
+layer contributes one common line; an untwisted nonzero layer
+has no common line; and a twisted layer contributes at most
+one line. For the last assertion the two exponent pairs are
+translates by a nonzero residue, cannot coincide as sets,
+and their distinct powers are independent by Lemma
+\ref{lemma:short}. Applying the graded filtration gives
+\(\dim(\bar C_i\cap\bar C_{i'})\le1+t\).
+Since projection to \(\bar H\) loses at most two dimensions,
+\[
+ \dim(\bar S_i\cap\bar S_{i'})
+ \le 2(n+1)-\bigl(2n-(1+t)-2\bigr)
+ =5+t.
+\]
+The reduction of \(\pi_H C_i\) is contained in \(\bar S_i\),
+which is sufficient for the estimate even if projection
+and saturation do not commute. It follows that \(D_i+D_{i'}\)
+has codimension at most \(7+t\le258\) in \(V\).
+Since \(B\) has codimension 502, at most one \(D_i\) is
+contained in \(B\).
+
+\section{One unit and one transvection for all labels}
+
+Choose \(i\) with \(D_i\not\subset B\). For \(0\le j\le251\)
+let
+\[
+ R_j=\overline{p^{-c_j}x_{i,j}\OO_U}\subset V,\qquad
+ T_i=\bar\pi_H^{-1}(\bar S_i).
+\]
+Each \(R_j\) has dimension \(f\); nonzero vectors in it have a
+single prescribed first layer (the layer just calculated for
+the label, or \(e\) for \(j=0\)). These layers are distinct
+and exceed 1, so \(R_j\subset B\) and their sum is direct.
+The definitions give \(\bar C_i\subset T_i\),
+\(\dim T_i/\bar C_i\le3\). The normalized basis just
+described also shows
+\[
+ \bar C_i\cap\bigoplus_j R_j=\bigoplus_j(\bar C_i\cap R_j).
+\]
+Indeed, the basis at a layer indexed by one of the \(R_j\)
+lies in that \(R_j\), and any lowest remaining layer cannot
+cancel with it. As a result,
+\[
+ \bigoplus_j (T_i\cap R_j)/(\bar C_i\cap R_j)
+ \ \hookrightarrow\ T_i/\bar C_i .
+\]
+At most three labels can have an additional direction beyond
+the \(C_i\) span. For other labels,
+\(\overline{p^{-c_j}x_{i,j}\zeta^b}\in T_i\) can occur only
+for \(b=0,-a_j\) (only \(b=0\) at \(j=0\)), by Lemma
+\ref{lemma:short}. At an exceptional label the relevant subspace
+has dimension at most five. The powers of \(\bar\zeta\) split
+into two consecutive lists of 251 independent vectors and a
+singleton, so a subspace of dimension five meets at most 11 of
+these vectors. The total number of excluded \(b\)'s is at most
+\(1+251+3\cdot11=285\). Hence at least 218 remain.
+
+For any one remaining \(b\), every
+\(\overline{p^{-c_j}x_{i,j}\zeta^b}\) has nonzero pairing against
+some direction in \(D_i\). The 252 pairing kernels and
+\(B\cap D_i\) are proper subspaces of \(D_i\). Their union does
+not cover \(D_i\) because \(p>253\). Choose a common direction
+outside this union, lift it to \(w\) orthogonal to \(S_i\),
+and use \eqref{eq:trans}. For all \(j\) the normalized input
+lies in \(B\), while the added nonzero multiple of \(\bar w\)
+does not. The resulting first layer is nonzero, proving
+\eqref{eq:boundary} for this choice of \(r_i\).
+
+The tame quotient condition fixes roots of unity under
+\(M\): their prime-to-\(p\) classes inject into the tame
+abelianization, and \(L\) has no \(p\)-power roots of unity
+other than 1 because \(e<p-1\). The fixed additive space
+\(K_i\) gives fixation of its principal units by logarithm,
+and \(M(p)=p\). Thus \(M\) fixes \(\Qp^\times\);
+\(M(r_i)/r_i\) is at once \(\ell\)-torsion (in view of
+\(r_i^\ell\in\Qp^\times\)) and in the pro-\(p\) image of wild
+inertia, so is 1. The valuations of \(p,r_i\) generate the
+value group of \(K_i\); hence \(M\) fixes \(K_i^\times\).
+Finally an element of \(\Gal(L/U)\) takes \(r_i\) to the
+prescribed \(r\), as its orbit over \(U\) has size 503 by
+the valuation denominator. Lift it to the absolute Galois
+group of \(\Qp\) and conjugate the constructed automorphism.
+This keeps \(\zeta\) and \(a\) fixed, and transports both
+induced actions and their valuations. The theorem follows.
+
+\begin{remark}[A local distinction]
+For \(x_1\) the valuation is \(21/503\in(0,1)\).
+Thus \(F(x_1 a)\) has valuation \(1/e\) and lies in \(pI\),
+whereas \(x_1F(a)\) has valuation
+\(21/503-1+1/e\) and does not lie in \(pI\).
+The multiplication operator by \(x_1\) does not commute with
+\(F\) even modulo \(pI\), despite pointwise fixation.
+\end{remark}
+
+\paragraph{Reproducibility and provenance.}
+The accompanying Python 3 scripts check the finite parameters and
+the counting bounds; they do not implement the automorphism or
+formalize the proof. The original research runs and the draft were
+prepared with OpenAI's GPT-6.3 Astra and ChatGPT, at
+Destopirow's request. This is an AI-assisted manuscript for
+independent mathematical scrutiny, not a peer-reviewed publication
+or a claimed proof or disproof of IUT.
+
+\begin{thebibliography}{9}
+\bibitem{jw}
+U. Jannsen and K. Wingberg,
+Die Struktur der absoluten Galoisgruppe \(p\)-adischer Zahlk\"orper,
+\emph{Invent. Math.} 70 (1982), 71--98.
+\href{https://epub.uni-regensburg.de/26689/}{Open copy}.
+\bibitem{hn}
+Y. Hoshi and Y. Nishio,
+On the outer automorphism groups of the absolute Galois groups of mixed-characteristic local fields,
+\href{https://www.kurims.kyoto-u.ac.jp/~yuichiro/rims1931revised.pdf}{revised preprint, 2022},
+especially Sections 1--2.
+\bibitem{kondo}
+K. Kondo, Anabelian aspects of the outer automorphism groups of the absolute
+Galois groups of mixed-characteristic local fields,
+\href{https://www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1991.pdf}{RIMS-1991, 2025},
+especially Lemma 2.13 and the construction preceding Remark 2.16 and Theorem 2.17.
+\bibitem{valentim}
+A. Valentim, A Galois gain with the field and marking prescribed in IUT IV,
+\href{https://github.com/adrianvalentim/Mochizuki-ABC-formalization/blob/0cf5c74abc0b2b83319e61f7ce75912fd0d48387/FULL_MARKING_EXAMPLE.md}{public working notes, pinned version},
+especially the construction at 43 and its lift restrictions.
+\end{thebibliography}
+\end{document}
